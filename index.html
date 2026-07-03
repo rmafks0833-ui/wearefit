@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>위아핏 (WE ARE FIT) — 건강의 본질을 다시 세우다</title>
+  <meta name="description" content="위아핏은 통증·불면·재활·퍼포먼스의 원인을 규명하고, 데이터에 근거한 정교한 프로그래밍으로 몸의 항상성을 회복시키는 재교육형 재활·기능성 PT 스튜디오입니다. 서울 영등포 당산." />
+  <meta property="og:title" content="위아핏 (WE ARE FIT) — 건강의 본질을 다시 세우다" />
+  <meta property="og:description" content="원인을 규명하고, 근거로 증명합니다. 재교육형 재활·기능성 PT, 위아핏." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'Pretendard', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            paper:      '#F0F6FB',
+            surface:    '#E0EEF7',
+            ink:        '#0E2233',
+            'ink-soft': '#3C5568',
+            primary:    '#0E7BC7',
+            'primary-700': '#0A5E9C',
+            sky:        '#23BEE6',
+            slate2:     '#52677A',
+            gold:       '#C9A96A',
+            navy:       '#0A3A5F',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+    body {
+      font-family: 'Pretendard', system-ui, sans-serif;
+      background-color: #F0F6FB;
+      color: #0E2233;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Outfit', 'Pretendard', sans-serif; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .tracking-wordmark { letter-spacing: 0.28em; }
+
+    /* Supanova motion signature */
+    .ease-supa { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Scroll entry */
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.75rem);
+      filter: blur(5px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1),
+                  filter 0.9s cubic-bezier(0.16,1,0.3,1);
+      will-change: transform, opacity;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes floatY2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+    @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(10px,-12px); } }
+    .float-a { animation: floatY 7s ease-in-out infinite; }
+    .float-b { animation: floatY2 9s ease-in-out infinite; }
+    .float-c { animation: drift 12s ease-in-out infinite; }
+
+    @keyframes waveSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Grain overlay */
+    .grain {
+      position: fixed; inset: 0; z-index: 60; pointer-events: none;
+      opacity: 0.04; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Nav */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; height: 1.5px; width: 0;
+      background: #0E7BC7; transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Buttons */
+    .btn { transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .btn:hover { transform: scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    .btn .arrow { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    .card-lift { transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .card-lift:hover { transform: translateY(-6px); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 9999px; padding: 0.3rem 0.85rem;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      background: rgba(14,123,199,0.09); color: #0E7BC7;
+    }
+
+    /* Mobile menu */
+    #mobileMenu { transition: opacity 0.4s ease, visibility 0.4s ease; }
+    #mobileMenu.open { opacity: 1; visibility: visible; }
+    #mobileMenu.open a { animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(1rem); } to { opacity:1; transform: translateY(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .float-a, .float-b, .float-c { animation: none !important; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-primary/15 selection:text-primary-700">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="mt-4 flex items-center justify-between rounded-full border border-ink/5 bg-white/70 backdrop-blur-xl px-5 py-3 shadow-[0_10px_40px_-16px_rgba(15,44,67,0.28)]">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-9 h-9 rounded-full bg-primary text-white font-display font-semibold text-sm">W</span>
+          <span class="font-display font-semibold tracking-wordmark text-[13px] sm:text-sm text-ink">WE ARE FIT</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8 text-[15px] text-ink-soft font-medium">
+          <a href="#why" class="nav-link ease-supa hover:text-ink">왜 위아핏</a>
+          <a href="#volt" class="nav-link ease-supa hover:text-ink">볼트 테스트</a>
+          <a href="#journey" class="nav-link ease-supa hover:text-ink">여정</a>
+          <a href="#coaches" class="nav-link ease-supa hover:text-ink">코치</a>
+          <a href="#pricing" class="nav-link ease-supa hover:text-ink">프로그램</a>
+          <a href="#location" class="nav-link ease-supa hover:text-ink">오시는 길</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="#reserve" class="btn hidden sm:inline-flex items-center gap-2 rounded-full bg-primary text-white pl-5 pr-2 py-2 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(14,123,199,0.6)]">
+            무료 상담 예약
+            <span class="arrow grid place-items-center w-7 h-7 rounded-full bg-white/15">
+              <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+            </span>
+          </a>
+          <button id="menuBtn" class="lg:hidden grid place-items-center w-10 h-10 rounded-full border border-ink/10 text-ink" aria-label="메뉴 열기">
+            <iconify-icon icon="solar:hamburger-menu-linear" class="text-xl"></iconify-icon>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile overlay menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 invisible opacity-0 backdrop-blur-2xl bg-paper/95 lg:hidden">
+    <div class="flex items-center justify-between px-6 pt-7">
+      <span class="font-display font-semibold tracking-wordmark text-sm text-ink">WE ARE FIT</span>
+      <button id="menuClose" class="grid place-items-center w-10 h-10 rounded-full border border-ink/10 text-ink" aria-label="메뉴 닫기">
+        <iconify-icon icon="solar:close-circle-linear" class="text-2xl"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex flex-col gap-2 px-6 mt-16 text-3xl font-semibold text-ink">
+      <a href="#why" class="py-3 border-b border-ink/5" style="animation-delay:.05s">왜 위아핏</a>
+      <a href="#volt" class="py-3 border-b border-ink/5" style="animation-delay:.10s">볼트 테스트</a>
+      <a href="#journey" class="py-3 border-b border-ink/5" style="animation-delay:.15s">여정</a>
+      <a href="#coaches" class="py-3 border-b border-ink/5" style="animation-delay:.20s">코치</a>
+      <a href="#pricing" class="py-3 border-b border-ink/5" style="animation-delay:.25s">프로그램</a>
+      <a href="#location" class="py-3 border-b border-ink/5" style="animation-delay:.30s">오시는 길</a>
+    </div>
+    <div class="px-6 mt-10">
+      <a href="#reserve" class="btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary text-white px-6 py-4 text-lg font-semibold">
+        무료 상담 예약
+        <iconify-icon icon="solar:arrow-right-linear" class="arrow text-xl"></iconify-icon>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="relative min-h-[100dvh] flex items-center pt-32 pb-20 overflow-hidden">
+    <!-- ambient mesh -->
+    <div aria-hidden="true" class="absolute inset-0 -z-10">
+      <div class="absolute -top-24 -right-24 w-[38rem] h-[38rem] rounded-full float-c"
+           style="background: radial-gradient(circle at center, rgba(35,190,230,0.20), rgba(35,190,230,0) 62%);"></div>
+      <div class="absolute top-1/3 -left-40 w-[34rem] h-[34rem] rounded-full float-b"
+           style="background: radial-gradient(circle at center, rgba(14,123,199,0.14), rgba(14,123,199,0) 60%);"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: editorial copy -->
+        <div class="lg:col-span-7 reveal">
+          <span class="eyebrow">재교육형 재활 · 기능성 PT</span>
+          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[4.25rem] font-bold leading-[1.12] tracking-tight text-ink">
+            위아핏은<br class="hidden sm:block" />
+            <span class="text-primary">건강이다.</span>
+          </h1>
+          <p class="mt-7 text-lg md:text-xl text-ink-soft leading-relaxed max-w-[34ch]">
+            통증을 억누르지 않습니다. 원인을 규명하고,
+            데이터에 근거해 몸이 스스로 낫는 힘을 되살립니다.
+          </p>
+          <p class="mt-4 text-base text-slate2 leading-relaxed max-w-[46ch]">
+            병원·재활센터·필라테스·요가까지 거치고도 해결하지 못한 회원님이
+            마지막에 찾는 곳. 위아핏이 그 방향을 다시 잡아드립니다.
+          </p>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-3.5">
+            <a href="#reserve" class="btn inline-flex items-center justify-center gap-2 rounded-full bg-primary text-white pl-7 pr-2.5 py-3.5 text-base font-semibold shadow-[0_16px_40px_-14px_rgba(14,123,199,0.65)]">
+              무료 심층 상담 예약
+              <span class="arrow grid place-items-center w-8 h-8 rounded-full bg-white/15">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+              </span>
+            </a>
+            <a href="#volt" class="btn inline-flex items-center justify-center gap-2 rounded-full border border-ink/12 bg-white/60 text-ink px-7 py-3.5 text-base font-semibold hover:border-primary/40">
+              볼트 테스트 알아보기
+              <iconify-icon icon="solar:arrow-right-down-linear" class="text-lg text-primary"></iconify-icon>
+            </a>
+          </div>
+
+          <!-- trust line -->
+          <div class="mt-11 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
+            <div class="flex items-center gap-2">
+              <div class="flex text-gold">
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <span class="font-semibold text-ink tnum">4.98</span>
+              <span class="text-slate2">네이버 플레이스</span>
+            </div>
+            <div class="h-4 w-px bg-ink/10 hidden sm:block"></div>
+            <div class="text-slate2"><span class="font-semibold text-ink tnum">387</span>개의 리뷰</div>
+            <div class="h-4 w-px bg-ink/10 hidden sm:block"></div>
+            <div class="text-slate2">서울 영등포 · 당산</div>
+          </div>
+        </div>
+
+        <!-- Right: real brand photo — WeAreFit 상담 촬영본 (blog shoot, Sony A7 IV) -->
+        <div class="lg:col-span-5 reveal" style="transition-delay:.15s">
+          <div class="relative mx-auto max-w-md">
+            <div class="relative rounded-[2.25rem] border border-ink/6 bg-white/55 backdrop-blur-sm p-1.5 shadow-[0_30px_80px_-30px_rgba(15,44,67,0.35)]">
+              <div class="relative rounded-[1.9rem] overflow-hidden">
+                <img src="img/hero-consult.jpg" alt="위아핏 코치가 회원님의 상담을 경청하는 모습" class="w-full h-[26rem] sm:h-[30rem] object-cover object-[72%_26%]" decoding="async" />
+                <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent"></div>
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-white/85 text-[11px] font-medium tracking-[0.15em] uppercase">
+                  <span>심층 상담</span>
+                  <span>WE ARE FIT</span>
+                </div>
+                <div class="absolute left-5 right-5 bottom-5 flex items-end justify-between text-white">
+                  <p class="text-lg font-semibold leading-snug max-w-[14rem]">원인부터<br />듣습니다.</p>
+                  <span class="grid place-items-center w-11 h-11 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm shrink-0">
+                    <iconify-icon icon="solar:pulse-linear" class="text-lg"></iconify-icon>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <!-- floating chip -->
+            <div class="absolute -bottom-5 -left-4 float-b rounded-2xl bg-white border border-ink/6 shadow-[0_20px_50px_-20px_rgba(15,44,67,0.35)] px-4 py-3 flex items-center gap-3">
+              <span class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+                <iconify-icon icon="solar:pulse-linear" class="text-lg"></iconify-icon>
+              </span>
+              <div class="leading-tight">
+                <div class="text-[11px] text-slate2">최소 커밋</div>
+                <div class="text-sm font-semibold text-ink">3개월</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== METRICS STRIP ===================== -->
+  <section class="border-y border-ink/6 bg-white/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+        <div class="reveal text-center lg:text-left">
+          <div class="font-display text-4xl font-semibold text-ink tnum">4.98</div>
+          <div class="mt-1.5 text-sm text-slate2">네이버 플레이스 평점</div>
+        </div>
+        <div class="reveal text-center lg:text-left" style="transition-delay:.08s">
+          <div class="font-display text-4xl font-semibold text-ink tnum">387</div>
+          <div class="mt-1.5 text-sm text-slate2">누적 리뷰 (방문 237 · 블로그 150)</div>
+        </div>
+        <div class="reveal text-center lg:text-left" style="transition-delay:.16s">
+          <div class="font-display text-4xl font-semibold text-ink tnum">2017<span class="text-2xl align-top">~</span></div>
+          <div class="mt-1.5 text-sm text-slate2">현장에서 쌓아온 방법론</div>
+        </div>
+        <div class="reveal text-center lg:text-left" style="transition-delay:.24s">
+          <div class="font-display text-4xl font-semibold text-ink tnum">2<span class="text-2xl">개</span></div>
+          <div class="mt-1.5 text-sm text-slate2">상담 · 트레이닝 전용 공간</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY (philosophy statement) ===================== -->
+  <section id="why" class="py-24 md:py-32 lg:py-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5 reveal">
+          <span class="eyebrow">Why WeAreFit</span>
+          <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+            헬스장이 아니라,<br />무너진 습관을 다시<br />세우는 곳입니다.
+          </h2>
+          <p class="mt-6 text-lg text-ink-soft leading-relaxed max-w-[40ch]">
+            가격표와 인바디로 바로 등록시키지 않습니다.
+            최소 1–2시간의 심층 상담과 정밀 평가로
+            <span class="text-ink font-semibold">불편의 원인</span>부터 규명한 뒤 수업을 설계합니다.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 reveal" style="transition-delay:.12s">
+          <div class="rounded-[2rem] border border-ink/6 bg-white/70 p-1.5 shadow-[0_30px_70px_-32px_rgba(15,44,67,0.28)]">
+            <div class="rounded-[calc(2rem-0.375rem)] bg-surface/60 p-8 md:p-10">
+              <p class="text-sm font-semibold tracking-[0.12em] uppercase text-primary">이미 거쳐 오셨을 길</p>
+              <div class="mt-5 flex flex-wrap gap-2.5">
+                <span class="rounded-full bg-white border border-ink/8 px-4 py-2 text-sm text-slate2 line-through decoration-slate2/40">병원 물리치료</span>
+                <span class="rounded-full bg-white border border-ink/8 px-4 py-2 text-sm text-slate2 line-through decoration-slate2/40">소염제 · 스테로이드</span>
+                <span class="rounded-full bg-white border border-ink/8 px-4 py-2 text-sm text-slate2 line-through decoration-slate2/40">재활센터</span>
+                <span class="rounded-full bg-white border border-ink/8 px-4 py-2 text-sm text-slate2 line-through decoration-slate2/40">필라테스 · 요가</span>
+                <span class="rounded-full bg-white border border-ink/8 px-4 py-2 text-sm text-slate2 line-through decoration-slate2/40">발레</span>
+              </div>
+              <div class="mt-7 flex items-center gap-3 text-ink">
+                <span class="grid place-items-center w-10 h-10 rounded-full bg-primary text-white shrink-0">
+                  <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                </span>
+                <p class="text-lg md:text-xl font-semibold leading-snug">
+                  그리고 마지막에, 위아핏.
+                </p>
+              </div>
+              <p class="mt-6 text-base text-ink-soft leading-relaxed border-t border-ink/8 pt-6">
+                병원이 소개하는 곳, 필라테스·트레이너 선생님이 배우러 오는 곳.
+                우리는 통증·불면·재활·퍼포먼스를 <span class="text-ink font-medium">실제로 해결하려 하고, 해결할 수 있는</span> 곳을 지향합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TWO MOATS ===================== -->
+  <section id="moat" class="py-24 md:py-32 bg-white/50 border-y border-ink/6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">The Two Moats</span>
+        <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+          두 겹의 해자
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft leading-relaxed">
+          위아핏이 일반 PT와 다른 이유는 단 두 가지로 요약됩니다.
+        </p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Moat 1 -->
+        <div class="reveal card-lift rounded-[2rem] border border-ink/6 bg-paper p-1.5 shadow-[0_24px_60px_-30px_rgba(15,44,67,0.25)]">
+          <div class="rounded-[calc(2rem-0.375rem)] bg-white p-8 md:p-10 h-full">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center w-14 h-14 rounded-2xl bg-primary/10 text-primary">
+                <iconify-icon icon="solar:magnifer-zoom-in-linear" class="text-2xl"></iconify-icon>
+              </span>
+              <span class="font-display text-5xl font-semibold text-ink/8">01</span>
+            </div>
+            <h3 class="mt-7 text-2xl font-bold text-ink">원인 규명형 진단</h3>
+            <p class="mt-4 text-base text-ink-soft leading-relaxed">
+              통증이 어디서 왔는지 — 신경·호흡·자세·호르몬·생활 차원까지
+              규명합니다. 최소 1–2시간의 심층 상담과 정밀 측정·평가(볼트 테스트)를
+              거쳐야 비로소 수업이 설계됩니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Moat 2 -->
+        <div class="reveal card-lift rounded-[2rem] border border-ink/6 bg-paper p-1.5 shadow-[0_24px_60px_-30px_rgba(15,44,67,0.25)]" style="transition-delay:.1s">
+          <div class="rounded-[calc(2rem-0.375rem)] bg-navy text-white p-8 md:p-10 h-full">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center w-14 h-14 rounded-2xl bg-white/10 text-sky border border-white/10">
+                <iconify-icon icon="solar:tuning-2-linear" class="text-2xl"></iconify-icon>
+              </span>
+              <span class="font-display text-5xl font-semibold text-white/15">02</span>
+            </div>
+            <h3 class="mt-7 text-2xl font-bold">정교한 프로그래밍</h3>
+            <p class="mt-4 text-base text-white/75 leading-relaxed">
+              트레이너가 아는 지식에 몸을 끼워 맞추지 않습니다.
+              인터뷰와 평가 데이터를 근거로, 그 회원님에게 정확하게 맞춘
+              프로그램을 설계합니다. 이것이 위아핏의 간판입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOLT TEST (bento) ===================== -->
+  <section id="volt" class="py-24 md:py-32 lg:py-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8 reveal">
+          <span class="eyebrow">Volt Test · 고유 진단 체계</span>
+          <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+            일반 PT가 건드리지 않는<br />영역까지, 종합 평가합니다.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 reveal" style="transition-delay:.1s">
+          <p class="text-base text-ink-soft leading-relaxed">
+            병리적·생리학적·역학적 접근을 인터뷰와 겸해 진행하는
+            위아핏만의 진단 프로토콜입니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bento grid: 5 domains, asymmetric -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- 1 호흡·자율신경 (wide) -->
+        <div class="reveal card-lift md:col-span-4 rounded-[1.75rem] border border-ink/6 bg-white p-8 shadow-[0_20px_50px_-26px_rgba(15,44,67,0.22)]">
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-primary/10 text-primary shrink-0">
+              <iconify-icon icon="solar:pulse-linear" class="text-xl"></iconify-icon>
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-ink">호흡 · 자율신경</h3>
+              <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+                CO₂ 역치(내성) 상태 · 흉곽–복부의 브리딩 웨이브 조화 · 휴지 불기 지속시간으로
+                자율신경의 균형을 읽습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 신경·뇌 -->
+        <div class="reveal card-lift md:col-span-2 rounded-[1.75rem] border border-ink/6 bg-surface/60 p-8 shadow-[0_20px_50px_-26px_rgba(15,44,67,0.2)]" style="transition-delay:.06s">
+          <span class="grid place-items-center w-12 h-12 rounded-xl bg-white text-primary shrink-0">
+            <iconify-icon icon="solar:eye-scan-linear" class="text-xl"></iconify-icon>
+          </span>
+          <h3 class="mt-4 text-xl font-bold text-ink">신경 · 뇌 기능</h3>
+          <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+            안구 트래킹 · 초점 조절 · 손 협응 · 이상 움직임 유무.
+          </p>
+        </div>
+
+        <!-- 3 자세·균형 -->
+        <div class="reveal card-lift md:col-span-2 rounded-[1.75rem] border border-ink/6 bg-surface/60 p-8 shadow-[0_20px_50px_-26px_rgba(15,44,67,0.2)]" style="transition-delay:.12s">
+          <span class="grid place-items-center w-12 h-12 rounded-xl bg-white text-primary shrink-0">
+            <iconify-icon icon="solar:accessibility-linear" class="text-xl"></iconify-icon>
+          </span>
+          <h3 class="mt-4 text-xl font-bold text-ink">자세 · 균형 · 역학</h3>
+          <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+            발 무게중심 축 · 발가락 활용 · 한 발 서기 · 족부 아치 비대칭.
+          </p>
+        </div>
+
+        <!-- 4 호르몬·생리 -->
+        <div class="reveal card-lift md:col-span-2 rounded-[1.75rem] border border-ink/6 bg-surface/60 p-8 shadow-[0_20px_50px_-26px_rgba(15,44,67,0.2)]" style="transition-delay:.18s">
+          <span class="grid place-items-center w-12 h-12 rounded-xl bg-white text-primary shrink-0">
+            <iconify-icon icon="solar:test-tube-linear" class="text-xl"></iconify-icon>
+          </span>
+          <h3 class="mt-4 text-xl font-bold text-ink">호르몬 · 생리</h3>
+          <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+            생리 주기 규칙성 · 생리통 양상 · 진통제 의존 여부.
+          </p>
+        </div>
+
+        <!-- 5 대사·감정·생활 (wide) -->
+        <div class="reveal card-lift md:col-span-4 rounded-[1.75rem] border border-ink/6 bg-white p-8 shadow-[0_20px_50px_-26px_rgba(15,44,67,0.22)]" style="transition-delay:.24s">
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-primary/10 text-primary shrink-0">
+              <iconify-icon icon="solar:cup-hot-linear" class="text-xl"></iconify-icon>
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-ink">대사 · 감정 · 생활</h3>
+              <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+                하루 영양 섭취의 순서 — 무엇으로 시작해 무엇으로 끝내는지 —
+                그리고 감정 조절 능력까지, 생활의 리듬 전체를 평가합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 reveal text-center text-base text-slate2 leading-relaxed max-w-3xl mx-auto">
+        우연히 모은 항목이 아닙니다. <span class="text-ink font-medium">'통증과 무너진 습관은 결국 신경계 문제'</span>라는 관점에서
+        나온 통합 진단입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== JOURNEY (5 steps) ===================== -->
+  <section id="journey" class="py-24 md:py-32 bg-white/50 border-y border-ink/6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">The Journey</span>
+        <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+          회원님이 걷는 다섯 단계
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft leading-relaxed">
+          가격을 알려주는 자리가 아니라, 방향을 설계하는 여정입니다.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 lg:gap-5">
+        <!-- Step 01 -->
+        <div class="reveal group relative rounded-[1.5rem] border border-ink/6 bg-paper p-6 md:p-8 card-lift">
+          <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <span class="font-display text-4xl md:text-5xl font-semibold text-primary/25 shrink-0 w-16">01</span>
+            <div class="md:flex-1">
+              <h3 class="text-xl md:text-2xl font-bold text-ink">심층 상담 <span class="ml-2 align-middle text-xs font-semibold text-primary bg-primary/10 rounded-full px-2.5 py-1">무료</span></h3>
+              <p class="mt-2 text-base text-ink-soft leading-relaxed">최소 1시간. 불편 요소·생활 습관·운동 동기·병력을 파악하고 신체 기능 평가로 방향을 잡습니다. <span class="text-slate2">(노쇼 예약금 3만 원 — 방문 시 전액 환불)</span></p>
+            </div>
+          </div>
+        </div>
+        <!-- Step 02 -->
+        <div class="reveal group relative rounded-[1.5rem] border border-ink/6 bg-paper p-6 md:p-8 card-lift" style="transition-delay:.06s">
+          <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <span class="font-display text-4xl md:text-5xl font-semibold text-primary/25 shrink-0 w-16">02</span>
+            <div class="md:flex-1">
+              <h3 class="text-xl md:text-2xl font-bold text-ink">정밀 측정 · 평가</h3>
+              <p class="mt-2 text-base text-ink-soft leading-relaxed">볼트 테스트로 통증과 불편의 원인을 데이터로 규명합니다.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Step 03 -->
+        <div class="reveal group relative rounded-[1.5rem] border border-ink/6 bg-paper p-6 md:p-8 card-lift" style="transition-delay:.12s">
+          <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <span class="font-display text-4xl md:text-5xl font-semibold text-primary/25 shrink-0 w-16">03</span>
+            <div class="md:flex-1">
+              <h3 class="text-xl md:text-2xl font-bold text-ink">체험 수업 2회</h3>
+              <p class="mt-2 text-base text-ink-soft leading-relaxed">대충 하지 않습니다. 한 번에 최대한 많이 고치고, 얻어가시도록.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Step 04 -->
+        <div class="reveal group relative rounded-[1.5rem] border border-primary/20 bg-navy text-white p-6 md:p-8 card-lift" style="transition-delay:.18s">
+          <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <span class="font-display text-4xl md:text-5xl font-semibold text-sky/40 shrink-0 w-16">04</span>
+            <div class="md:flex-1">
+              <h3 class="text-xl md:text-2xl font-bold">본 프로그램 <span class="ml-2 align-middle text-xs font-semibold text-navy bg-sky rounded-full px-2.5 py-1">최소 3개월</span></h3>
+              <p class="mt-2 text-base text-white/75 leading-relaxed">인터뷰와 평가 데이터를 기반으로 한 정교한 개인 맞춤 프로그래밍. 항상성 회복에는 시간이 필요합니다.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Step 05 -->
+        <div class="reveal group relative rounded-[1.5rem] border border-ink/6 bg-paper p-6 md:p-8 card-lift" style="transition-delay:.24s">
+          <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <span class="font-display text-4xl md:text-5xl font-semibold text-primary/25 shrink-0 w-16">05</span>
+            <div class="md:flex-1">
+              <h3 class="text-xl md:text-2xl font-bold text-ink">재평가</h3>
+              <p class="mt-2 text-base text-ink-soft leading-relaxed">개선·미개선 지표를 명확히 제시하고, 다음 방향을 함께 설정합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPROACH: solve areas + homeostasis ===================== -->
+  <section id="approach" class="py-24 md:py-32 lg:py-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <!-- solve areas -->
+        <div class="lg:col-span-6 reveal">
+          <span class="eyebrow">We Solve</span>
+          <h2 class="mt-6 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.18] tracking-tight text-ink">
+            위아핏이 간판으로<br />내거는 영역
+          </h2>
+          <div class="mt-9 grid sm:grid-cols-2 gap-3.5">
+            <div class="flex items-center gap-3 rounded-2xl border border-ink/6 bg-white px-5 py-4">
+              <iconify-icon icon="solar:health-linear" class="text-xl text-primary"></iconify-icon>
+              <span class="font-semibold text-ink">통증 해소</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-ink/6 bg-white px-5 py-4">
+              <iconify-icon icon="solar:moon-stars-linear" class="text-xl text-primary"></iconify-icon>
+              <span class="font-semibold text-ink">불면증</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-ink/6 bg-white px-5 py-4">
+              <iconify-icon icon="solar:running-2-linear" class="text-xl text-primary"></iconify-icon>
+              <span class="font-semibold text-ink">선수 재활</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-ink/6 bg-white px-5 py-4">
+              <iconify-icon icon="solar:bolt-linear" class="text-xl text-primary"></iconify-icon>
+              <span class="font-semibold text-ink">퍼포먼스 트레이닝</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-ink/6 bg-white px-5 py-4 sm:col-span-2">
+              <iconify-icon icon="solar:leaf-linear" class="text-xl text-primary"></iconify-icon>
+              <span class="font-semibold text-ink">'웰니스'라는 단어의 본질</span>
+            </div>
+          </div>
+          <div class="mt-6 rounded-2xl bg-primary/6 border border-primary/12 px-5 py-4">
+            <p class="text-sm text-ink-soft leading-relaxed">
+              <span class="font-semibold text-primary">불면증이 목록에 있는 이유</span> — 통증을 근골격이 아니라
+              신경계·자율신경의 신호로 보기 때문입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- homeostasis philosophy -->
+        <div class="lg:col-span-6 reveal" style="transition-delay:.12s">
+          <div class="relative overflow-hidden rounded-[2.25rem] bg-navy text-white p-9 md:p-12 shadow-[0_40px_90px_-40px_rgba(15,44,67,0.6)]">
+            <div aria-hidden="true" class="absolute -top-16 -right-16 w-72 h-72 rounded-full float-b"
+                 style="background: radial-gradient(circle, rgba(35,190,230,0.28), transparent 62%);"></div>
+            <div class="relative">
+              <span class="eyebrow bg-white/10 text-sky">Homeostasis</span>
+              <h3 class="mt-6 text-2xl md:text-3xl font-bold leading-snug">
+                통증을 인위적으로<br />없애지 않습니다.
+              </h3>
+              <p class="mt-5 text-base md:text-lg text-white/78 leading-relaxed">
+                도수치료처럼 증상을 억누르는 대신, 몸이 원래 가진
+                항상성(homeostasis)을 회복시켜 스스로 낫게 합니다.
+                그래서 최소 3개월을 요청드립니다 — 회복에는 시간이 필요하니까요.
+              </p>
+              <div class="mt-8 flex items-start gap-3 border-t border-white/12 pt-6">
+                <iconify-icon icon="solar:shield-check-linear" class="text-2xl text-sky shrink-0"></iconify-icon>
+                <p class="text-sm text-white/70 leading-relaxed">
+                  감성팔이나 뜬구름은 없습니다. 원인을 정확한 근거로 인지시키고,
+                  재평가 지표로 개선을 증명합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COACHES ===================== -->
+  <section id="coaches" class="py-24 md:py-32 bg-white/50 border-y border-ink/6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">The Coaches</span>
+        <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+          세 명의 코치
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft leading-relaxed">
+          특정 기관이나 단일 철학이 아니라, 필요하다고 판단한 분야는 불문하고
+          배우고 통합해 온 독자 체계. 지금도 계속 확장 중입니다.
+        </p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <!-- 이송훈 -->
+        <div class="reveal card-lift rounded-[1.75rem] border border-ink/6 bg-paper p-1.5 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]">
+          <div class="rounded-[calc(1.75rem-0.375rem)] bg-white p-8 h-full">
+            <div class="flex items-center gap-4">
+              <span class="grid place-items-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-navy text-white text-2xl font-bold">이</span>
+              <div>
+                <div class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">공동 대표 · 메인 코치</div>
+                <h3 class="mt-0.5 text-xl font-bold text-ink">이송훈</h3>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+              2017년부터 현장에서 방법론을 쌓아온 메인 코치. 회원님의 상담과
+              프로그램 설계를 총괄합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 도아성 -->
+        <div class="reveal card-lift rounded-[1.75rem] border border-ink/6 bg-paper p-1.5 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]" style="transition-delay:.08s">
+          <div class="rounded-[calc(1.75rem-0.375rem)] bg-white p-8 h-full">
+            <div class="flex items-center gap-4">
+              <span class="grid place-items-center w-16 h-16 rounded-2xl bg-gradient-to-br from-navy to-primary text-white text-2xl font-bold">도</span>
+              <div>
+                <div class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">공동 대표 · 메인 코치</div>
+                <h3 class="mt-0.5 text-xl font-bold text-ink">도아성</h3>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+              블로그 '도선생의 인사이트'에 플라이오메트릭 · EXOS 멘토십 ·
+              노화의 12가지 특징 · 힘줄 트레이닝 등 원서·논문 리뷰를 축적해 온
+              지식 기반의 코치.
+            </p>
+          </div>
+        </div>
+
+        <!-- 노현수 -->
+        <div class="reveal card-lift rounded-[1.75rem] border border-ink/6 bg-paper p-1.5 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]" style="transition-delay:.16s">
+          <div class="rounded-[calc(1.75rem-0.375rem)] bg-white p-8 h-full">
+            <div class="flex items-center gap-4">
+              <span class="grid place-items-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-sky text-white text-2xl font-bold">노</span>
+              <div>
+                <div class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">코치</div>
+                <h3 class="mt-0.5 text-xl font-bold text-ink">노현수</h3>
+              </div>
+            </div>
+            <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+              위아핏의 방법론을 함께 실행하는 코치. 회원님의 수업과
+              재평가를 밀착 지원합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section id="pricing" class="py-24 md:py-32 lg:py-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Programs & Pricing</span>
+        <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+          투명한 가격, 정직한 과정
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft leading-relaxed">
+          흥정도, 할인 남발도 없습니다. 위아핏은 가격 정찰제로 운영합니다.
+        </p>
+      </div>
+
+      <!-- entry offers -->
+      <div class="mt-14 grid md:grid-cols-2 gap-6">
+        <div class="reveal card-lift rounded-[2rem] border border-primary/20 bg-primary text-white p-8 md:p-10 shadow-[0_30px_70px_-30px_rgba(14,123,199,0.6)]">
+          <div class="flex items-center justify-between">
+            <span class="eyebrow bg-white/15 text-white">시작하기</span>
+            <span class="text-3xl md:text-4xl font-display font-semibold">무료</span>
+          </div>
+          <h3 class="mt-6 text-2xl font-bold">심층 상담 · 신체 기능 평가</h3>
+          <p class="mt-3 text-base text-white/78 leading-relaxed">
+            1시간. 심층 상담과 볼트 테스트로 방향을 설계합니다.
+            노쇼 예약금 3만 원은 방문 시 전액 환불됩니다.
+          </p>
+          <a href="#reserve" class="btn mt-8 inline-flex items-center gap-2 rounded-full bg-white text-primary pl-6 pr-2 py-3 text-sm font-bold">
+            예약하기
+            <span class="arrow grid place-items-center w-7 h-7 rounded-full bg-primary/10">
+              <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+            </span>
+          </a>
+        </div>
+
+        <div class="reveal card-lift rounded-[2rem] border border-ink/6 bg-white p-8 md:p-10 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]" style="transition-delay:.08s">
+          <div class="flex items-center justify-between">
+            <span class="eyebrow">체험</span>
+            <span class="text-3xl md:text-4xl font-display font-semibold text-ink tnum">132,000<span class="text-lg font-sans font-medium text-slate2">원</span></span>
+          </div>
+          <h3 class="mt-6 text-2xl font-bold text-ink">체험 프로그램</h3>
+          <p class="mt-3 text-base text-ink-soft leading-relaxed">
+            1시간 심층 상담과 체험 수업 2회를 함께 경험하는 과정.
+            위아핏의 방식을 몸으로 확인해 보세요.
+          </p>
+          <div class="mt-8 flex items-center gap-2 text-sm text-slate2">
+            <iconify-icon icon="solar:info-circle-linear" class="text-base"></iconify-icon>
+            상담 후 본 프로그램으로 이어집니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- program table -->
+      <div class="mt-6 reveal rounded-[2rem] border border-ink/6 bg-white p-1.5 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.2)]">
+        <div class="rounded-[calc(2rem-0.375rem)] bg-surface/40 p-6 md:p-9">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <h3 class="text-xl md:text-2xl font-bold text-ink">본 프로그램 — 8회 단위</h3>
+              <p class="mt-1.5 text-sm text-slate2">대표 코치(이송훈 · 도아성) 기준 · VAT 포함</p>
+            </div>
+            <p class="text-sm text-ink-soft">패키지가 클수록 회당 단가가 낮아집니다.</p>
+          </div>
+
+          <div class="mt-7 overflow-x-auto">
+            <table class="w-full min-w-[32rem] text-left border-collapse">
+              <thead>
+                <tr class="text-xs uppercase tracking-[0.1em] text-slate2 border-b border-ink/10">
+                  <th class="py-3 pr-4 font-semibold">패키지</th>
+                  <th class="py-3 px-4 font-semibold text-right">회당 단가</th>
+                  <th class="py-3 pl-4 font-semibold text-right">총액</th>
+                </tr>
+              </thead>
+              <tbody class="text-ink">
+                <tr class="border-b border-ink/6 bg-primary/5">
+                  <td class="py-4 pr-4 font-bold">40회 <span class="ml-1.5 text-[11px] font-semibold text-primary bg-primary/10 rounded-full px-2 py-0.5 align-middle">최저 회당가</span></td>
+                  <td class="py-4 px-4 text-right font-semibold tnum">88,000원</td>
+                  <td class="py-4 pl-4 text-right text-slate2 tnum">3,520,000원</td>
+                </tr>
+                <tr class="border-b border-ink/6">
+                  <td class="py-4 pr-4 font-bold">32회</td>
+                  <td class="py-4 px-4 text-right font-semibold tnum">99,000원</td>
+                  <td class="py-4 pl-4 text-right text-slate2 tnum">3,168,000원</td>
+                </tr>
+                <tr class="border-b border-ink/6">
+                  <td class="py-4 pr-4 font-bold">24회</td>
+                  <td class="py-4 px-4 text-right font-semibold tnum">110,000원</td>
+                  <td class="py-4 pl-4 text-right text-slate2 tnum">2,640,000원</td>
+                </tr>
+                <tr class="border-b border-ink/6">
+                  <td class="py-4 pr-4 font-bold">16회</td>
+                  <td class="py-4 px-4 text-right font-semibold tnum">121,000원</td>
+                  <td class="py-4 pl-4 text-right text-slate2 tnum">1,936,000원</td>
+                </tr>
+                <tr>
+                  <td class="py-4 pr-4 font-bold">8회</td>
+                  <td class="py-4 px-4 text-right font-semibold tnum">132,000원</td>
+                  <td class="py-4 pl-4 text-right text-slate2 tnum">1,056,000원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3 border-t border-ink/8 pt-6">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white border border-ink/8 px-4 py-2 text-sm font-medium text-ink">
+              <iconify-icon icon="solar:check-circle-bold" class="text-primary text-base"></iconify-icon>
+              가격 정찰제 운영
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white border border-ink/8 px-4 py-2 text-sm font-medium text-ink">
+              <iconify-icon icon="solar:check-circle-bold" class="text-primary text-base"></iconify-icon>
+              100% 수업 만족 보장
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white border border-ink/8 px-4 py-2 text-sm font-medium text-ink">
+              <iconify-icon icon="solar:check-circle-bold" class="text-primary text-base"></iconify-icon>
+              최소 3개월 커밋 권장
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEWS / REPUTATION ===================== -->
+  <section id="reviews" class="py-24 md:py-32 bg-white/50 border-y border-ink/6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-5 reveal">
+          <span class="eyebrow">Reviews</span>
+          <div class="mt-6 flex items-end gap-4">
+            <span class="font-display text-6xl md:text-7xl font-semibold text-ink tnum leading-none">4.98</span>
+            <div class="pb-2">
+              <div class="flex text-gold text-lg">
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+                <iconify-icon icon="solar:star-bold"></iconify-icon>
+              </div>
+              <div class="mt-1 text-sm text-slate2">387개의 리뷰</div>
+            </div>
+          </div>
+          <p class="mt-6 text-base text-ink-soft leading-relaxed max-w-[38ch]">
+            네이버 플레이스 위아핏 당산점 기준. 방문자 리뷰 237건과
+            블로그 리뷰 150건으로 쌓인 평판입니다. 과장된 표현 대신,
+            숫자로 말합니다.
+          </p>
+          <a href="https://map.naver.com/p/entry/place/1332672633" target="_blank" rel="noopener"
+             class="btn mt-8 inline-flex items-center gap-2 rounded-full border border-ink/12 bg-white text-ink px-6 py-3 text-sm font-semibold hover:border-primary/40">
+            네이버 플레이스에서 리뷰 보기
+            <iconify-icon icon="solar:arrow-right-up-linear" class="text-base text-primary"></iconify-icon>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 reveal" style="transition-delay:.12s">
+          <figure class="rounded-[2rem] border border-ink/6 bg-paper p-1.5 shadow-[0_30px_70px_-34px_rgba(15,44,67,0.25)]">
+            <div class="rounded-[calc(2rem-0.375rem)] bg-white p-8 md:p-10">
+              <iconify-icon icon="solar:quote-up-linear" class="text-3xl text-primary/30"></iconify-icon>
+              <blockquote class="mt-4 text-xl md:text-2xl font-semibold text-ink leading-snug">
+                “다른 곳에서는 자세가 문제라고 지적받기 일쑤였는데,
+                여기서는 ‘앉아서 일하는 직업이니 당연하다, 이제 좋아질 수 있다’며
+                원인부터 짚어주셨어요.”
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-2 text-sm text-slate2 border-t border-ink/8 pt-5">
+                <iconify-icon icon="solar:map-point-linear" class="text-base text-primary"></iconify-icon>
+                네이버 플레이스 방문자 리뷰
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOCATION ===================== -->
+  <section id="location" class="py-24 md:py-32 lg:py-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Location</span>
+        <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.18] tracking-tight text-ink">
+          두 개의 공간, 하나의 여정
+        </h2>
+        <p class="mt-5 text-lg text-ink-soft leading-relaxed">
+          상담과 트레이닝을 분리해 운영합니다. 각 공간은 그 목적에 맞게 설계되었습니다.
+        </p>
+      </div>
+
+      <div class="mt-14 grid lg:grid-cols-2 gap-6">
+        <!-- building 1 -->
+        <div class="reveal card-lift rounded-[1.75rem] border border-ink/6 bg-white p-8 md:p-9 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
+              <iconify-icon icon="solar:chat-round-line-linear" class="text-xl"></iconify-icon>
+            </span>
+            <div>
+              <div class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">심층 상담 전용</div>
+              <h3 class="text-xl font-bold text-ink">정금빌딩 4층</h3>
+            </div>
+          </div>
+          <p class="mt-5 text-base text-ink-soft leading-relaxed">
+            프라이빗 상담실. 조용히 방향을 설계하는 공간입니다. (1층 컴포즈커피)
+          </p>
+        </div>
+        <!-- building 2 -->
+        <div class="reveal card-lift rounded-[1.75rem] border border-ink/6 bg-white p-8 md:p-9 shadow-[0_24px_60px_-32px_rgba(15,44,67,0.22)]" style="transition-delay:.08s">
+          <div class="flex items-center gap-3">
+            <span class="grid place-items-center w-12 h-12 rounded-xl bg-primary/10 text-primary">
+              <iconify-icon icon="solar:dumbbell-small-linear" class="text-xl"></iconify-icon>
+            </span>
+            <div>
+              <div class="text-xs font-semibold tracking-[0.1em] uppercase text-primary">메인 PT 센터</div>
+              <h3 class="text-xl font-bold text-ink">더 라임 2층</h3>
+            </div>
+          </div>
+          <p class="mt-5 text-base text-ink-soft leading-relaxed">
+            통유리의 개방감, 인바디와 고가 장비, 탈의실·샤워실·식수대까지.
+            트레이닝에 집중할 수 있는 환경입니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- info grid -->
+      <div class="mt-6 reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-5 rounded-[1.75rem] border border-ink/6 bg-surface/50 p-8">
+        <div>
+          <div class="flex items-center gap-2 text-primary"><iconify-icon icon="solar:map-point-wave-linear" class="text-lg"></iconify-icon><span class="text-xs font-semibold tracking-[0.08em] uppercase">주소</span></div>
+          <p class="mt-2.5 text-sm text-ink-soft leading-relaxed">서울 영등포구 국회대로29길 6, 더 라임 2층<br />(당산동4가 37-3)</p>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-primary"><iconify-icon icon="solar:tram-linear" class="text-lg"></iconify-icon><span class="text-xs font-semibold tracking-[0.08em] uppercase">지하철</span></div>
+          <p class="mt-2.5 text-sm text-ink-soft leading-relaxed">영등포구청역 (2 · 5호선)<br />3번 출구 도보 4분</p>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-primary"><iconify-icon icon="solar:clock-circle-linear" class="text-lg"></iconify-icon><span class="text-xs font-semibold tracking-[0.08em] uppercase">영업시간</span></div>
+          <p class="mt-2.5 text-sm text-ink-soft leading-relaxed">월–금 06:30–24:00<br />토 08:00–15:00 · 일 정기휴무</p>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-primary"><iconify-icon icon="solar:parking-square-linear" class="text-lg"></iconify-icon><span class="text-xs font-semibold tracking-[0.08em] uppercase">주차</span></div>
+          <p class="mt-2.5 text-sm text-ink-soft leading-relaxed">삼성생명 건물 지하주차장 1.5시간 무료 권장 (정금빌딩 앞 2대 · 더라임 기계식)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WE ARE RUNNING (community) ===================== -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal relative overflow-hidden rounded-[2.25rem] border border-ink/6 bg-gradient-to-br from-surface to-white p-9 md:p-12">
+        <div aria-hidden="true" class="absolute -bottom-20 -right-10 w-80 h-80 rounded-full float-c"
+             style="background: radial-gradient(circle, rgba(35,190,230,0.16), transparent 62%);"></div>
+        <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <div class="flex items-center gap-3">
+              <span class="eyebrow">We Are ___</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-gold/15 text-gold px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em]">
+                <iconify-icon icon="solar:hourglass-linear"></iconify-icon> 준비 중
+              </span>
+            </div>
+            <h3 class="mt-5 text-2xl md:text-3xl font-bold text-ink leading-snug">
+              We Are Running — 수업을 넘어, 관계와 경험으로
+            </h3>
+            <p class="mt-4 text-base text-ink-soft leading-relaxed max-w-[52ch]">
+              회원님과 함께 등산·야외 트레이닝·러닝을 나누는 커뮤니티를 준비하고 있습니다.
+              'We Are ___'라는 확장 문법의 첫걸음, 함께 건강해지는 공간을 넓혀갑니다.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <span class="grid place-items-center w-20 h-20 rounded-2xl bg-white border border-ink/6 text-primary shadow-[0_20px_50px_-24px_rgba(15,44,67,0.3)]">
+              <iconify-icon icon="solar:running-round-linear" class="text-4xl"></iconify-icon>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL CTA ===================== -->
+  <section id="reserve" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-navy text-white px-7 py-16 md:px-16 md:py-24 text-center shadow-[0_50px_100px_-40px_rgba(15,44,67,0.7)]">
+        <div aria-hidden="true" class="absolute inset-0 -z-0">
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full float-b"
+               style="background: radial-gradient(circle, rgba(35,190,230,0.22), transparent 60%);"></div>
+        </div>
+        <div class="relative">
+          <span class="eyebrow bg-white/10 text-sky">Start Here</span>
+          <h2 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.16] tracking-tight">
+            건강의 방향부터<br />다시 잡으세요.
+          </h2>
+          <p class="mt-6 text-lg text-white/75 leading-relaxed max-w-[40ch] mx-auto">
+            무료 심층 상담으로 시작합니다. 지금 위아핏과 이야기해요.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-3.5 justify-center">
+            <a href="tel:050713759366" class="btn inline-flex items-center justify-center gap-2 rounded-full bg-white text-navy pl-7 pr-2.5 py-4 text-base font-bold">
+              <iconify-icon icon="solar:phone-calling-rounded-linear" class="text-lg"></iconify-icon>
+              0507-1375-9366
+              <span class="arrow grid place-items-center w-8 h-8 rounded-full bg-navy/10">
+                <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+              </span>
+            </a>
+            <a href="https://map.naver.com/p/entry/place/1332672633" target="_blank" rel="noopener"
+               class="btn inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 text-white px-7 py-4 text-base font-semibold hover:bg-white/10">
+              네이버 플레이스 예약
+              <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg text-sky"></iconify-icon>
+            </a>
+          </div>
+          <p class="mt-7 text-sm text-white/55">노쇼 예약금 3만 원 · 방문 시 전액 환불</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-ink/8 bg-white/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <span class="grid place-items-center w-9 h-9 rounded-full bg-primary text-white font-display font-semibold text-sm">W</span>
+            <span class="font-display font-semibold tracking-wordmark text-sm text-ink">WE ARE FIT</span>
+          </div>
+          <p class="mt-5 text-xl font-bold text-ink">위아핏 = 건강이다.</p>
+          <p class="mt-3 text-sm text-slate2 leading-relaxed max-w-[38ch]">
+            We · Are · (ultimate) · Fit — 우리가 함께, 최고의 건강으로.
+            재교육형 재활 · 기능성 PT 스튜디오.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-semibold tracking-[0.1em] uppercase text-slate2">둘러보기</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-ink-soft">
+            <li><a href="#why" class="ease-supa hover:text-primary">왜 위아핏</a></li>
+            <li><a href="#volt" class="ease-supa hover:text-primary">볼트 테스트</a></li>
+            <li><a href="#journey" class="ease-supa hover:text-primary">회원 여정</a></li>
+            <li><a href="#pricing" class="ease-supa hover:text-primary">프로그램 · 가격</a></li>
+            <li><a href="#location" class="ease-supa hover:text-primary">오시는 길</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-semibold tracking-[0.1em] uppercase text-slate2">연결</h4>
+          <ul class="mt-4 space-y-3 text-sm text-ink-soft">
+            <li>
+              <a href="tel:050713759366" class="inline-flex items-center gap-2.5 ease-supa hover:text-primary">
+                <iconify-icon icon="solar:phone-calling-rounded-linear" class="text-base text-primary"></iconify-icon>
+                0507-1375-9366
+              </a>
+            </li>
+            <li>
+              <a href="https://map.naver.com/p/entry/place/1332672633" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 ease-supa hover:text-primary">
+                <iconify-icon icon="solar:map-point-linear" class="text-base text-primary"></iconify-icon>
+                네이버 플레이스 · 위아핏 당산점
+              </a>
+            </li>
+            <li>
+              <a href="https://blog.naver.com/dktjd303" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 ease-supa hover:text-primary">
+                <iconify-icon icon="solar:notebook-linear" class="text-base text-primary"></iconify-icon>
+                블로그 · 도선생의 인사이트
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/wearefitness_official" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 ease-supa hover:text-primary">
+                <iconify-icon icon="solar:camera-minimalistic-linear" class="text-base text-primary"></iconify-icon>
+                @wearefitness_official
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-ink/8 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate2">
+        <p>© 2026 위아핏 (WE ARE FIT). All rights reserved.</p>
+        <p>서울 영등포구 국회대로29길 6, 더 라임 2층</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPT ===================== -->
+  <script>
+    // Scroll reveal via IntersectionObserver (GPU-safe, no scroll listeners)
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Mobile menu
+    (function () {
+      var btn = document.getElementById('menuBtn');
+      var close = document.getElementById('menuClose');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      function open() { menu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function shut() { menu.classList.remove('open'); document.body.style.overflow = ''; }
+      btn.addEventListener('click', open);
+      if (close) close.addEventListener('click', shut);
+      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
+    })();
+  </script>
+</body>
+</html>
